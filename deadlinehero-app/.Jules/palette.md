@@ -1,0 +1,3 @@
+## 2024-07-05 - Keyboard Accessibility for Hover Actions
+**Learning:** Hover-only actions (like delete buttons that only appear on mouse hover) hide functionality from keyboard users. When building interactive list items, secondary actions must also appear on `:focus-within` to ensure keyboard navigation can discover them.
+**Action:** When implementing hover states for interactive UI elements (like cards or rows), always implement the corresponding `:focus-within` and `:focus-visible` styles to maintain parity between mouse and keyboard interaction.

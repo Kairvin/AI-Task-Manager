@@ -64,6 +64,7 @@ export default function TopBar({ onNewTask }) {
         <button 
           className="icon-btn mobile-only" 
           onClick={() => setSidebarOpen(true)}
+          aria-label="Open menu"
         >
           <span className="material-symbols-outlined" style={{ fontSize: 24 }}>menu</span>
         </button>
@@ -127,7 +128,7 @@ export default function TopBar({ onNewTask }) {
                 position: 'relative',
               }}>
                 <h4 style={{ fontSize: '14px', fontWeight: 700, fontFamily: 'var(--font-headline)' }}>Task Alerts</h4>
-                <button className="btn-ghost btn-icon" onClick={() => setAlertOpen(false)} style={{ padding: 2, border: 'none', background: 'none', cursor: 'pointer' }}>
+                <button className="btn-ghost btn-icon" onClick={() => setAlertOpen(false)} style={{ padding: 2, border: 'none', background: 'none', cursor: 'pointer' }} aria-label="Close alerts">
                   <span className="material-symbols-outlined" style={{ fontSize: 16 }}>close</span>
                 </button>
               </div>

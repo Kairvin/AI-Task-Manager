@@ -71,7 +71,7 @@ export default function TaskModal({ task, isNew, onClose, onSave }) {
       <div className="modal-content animate-fade-in" onClick={e => e.stopPropagation()}>
         <div className="modal-header">
           <h2 className="modal-title">{(task && !isNew) ? 'Edit Obligation' : 'New Obligation'}</h2>
-          <button className="btn-ghost btn-icon" onClick={onClose} style={{ padding: 4 }}>
+          <button className="btn-ghost btn-icon" onClick={onClose} style={{ padding: 4 }} aria-label="Close modal">
             <span className="material-symbols-outlined" style={{ fontSize: 20 }}>close</span>
           </button>
         </div>
