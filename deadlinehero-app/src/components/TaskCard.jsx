@@ -78,27 +78,30 @@ export default function TaskCard({ task, onClick }) {
       </div>
 
       <button
-        className="btn-ghost btn-icon"
+        className="btn-ghost btn-icon task-delete-btn"
         onClick={handleDelete}
-        style={{ opacity: 0, transition: 'opacity 0.2s', flexShrink: 0 }}
+        style={{ transition: 'opacity 0.2s', flexShrink: 0 }}
         aria-label="Delete task"
-        onMouseEnter={(e) => e.currentTarget.style.opacity = 1}
-        onMouseLeave={(e) => e.currentTarget.style.opacity = 0}
       >
         <span className="material-symbols-outlined" style={{ fontSize: 18 }}>delete</span>
       </button>
       
       <style>{`
-        .task-card:hover .btn-icon {
-          opacity: 0.6 !important;
+        .task-delete-btn {
+          opacity: 0;
         }
-        .task-card .btn-icon:hover {
-          opacity: 1 !important;
+        .task-card:hover .task-delete-btn,
+        .task-card:focus-within .task-delete-btn {
+          opacity: 0.6;
+        }
+        .task-card .task-delete-btn:hover,
+        .task-card .task-delete-btn:focus-visible {
+          opacity: 1;
           color: var(--error);
         }
         @media (max-width: 1024px) {
-          .task-card .btn-icon {
-            opacity: 1 !important;
+          .task-card .task-delete-btn {
+            opacity: 1;
           }
         }
       `}</style>

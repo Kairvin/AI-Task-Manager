@@ -208,10 +208,10 @@ export default function AIChatPanel() {
             </div>
           </div>
           <div style={{ display: 'flex', gap: 4 }}>
-            <button className="btn-ghost btn-icon" onClick={handleClear} title="Clear chat" style={{ padding: 4 }}>
+            <button className="btn-ghost btn-icon" onClick={handleClear} title="Clear chat" style={{ padding: 4 }} aria-label="Clear chat">
               <span className="material-symbols-outlined" style={{ fontSize: 18 }}>delete</span>
             </button>
-            <button className="btn-ghost btn-icon" onClick={() => setChatOpen(false)} title="Close" style={{ padding: 4 }}>
+            <button className="btn-ghost btn-icon" onClick={() => setChatOpen(false)} title="Close" style={{ padding: 4 }} aria-label="Close chat">
               <span className="material-symbols-outlined" style={{ fontSize: 20 }}>close</span>
             </button>
           </div>
@@ -290,6 +290,7 @@ export default function AIChatPanel() {
               className="chat-send-btn"
               onClick={handleSend}
               disabled={!input.trim() || loading}
+              aria-label="Send message"
             >
               <span className="material-symbols-outlined" style={{ fontSize: 18 }}>send</span>
             </button>
