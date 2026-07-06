@@ -42,7 +42,13 @@ export const scoreTask = (task) => {
 };
 
 export const sortByPriority = (tasks) => {
-  return [...tasks].sort((a, b) => scoreTask(b) - scoreTask(a));
+  // ⚡ Bolt Optimization: Use Schwartzian transform (map-sort-map) to avoid
+  // O(n log n) recalculations of expensive date-fns logic inside scoreTask.
+  // This calculates the score exactly once per task (O(n)).
+  return tasks
+    .map(task => ({ task, score: scoreTask(task) }))
+    .sort((a, b) => b.score - a.score)
+    .map(item => item.task);
 };
 
 // Actionable tips organized by category
